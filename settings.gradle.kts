@@ -1,4 +1,4 @@
-rootProject.name = "cards-server"
+rootProject.name = "com.example.cards-server"
 
 dependencyResolutionManagement {
     repositories {
