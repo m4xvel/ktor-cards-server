@@ -3,7 +3,7 @@ package com.example.com.example.data.model.tables
 import org.jetbrains.exposed.sql.Column
 import org.jetbrains.exposed.sql.Table
 
-object CardTable: Table() {
+object CardTable: Table("card_table") {
     val id: Column<Int> = integer("card_id").autoIncrement()
     val ownner: Column<Int> = integer("card_owner").references(UserTable.id)
     val cardTitle: Column<String> = varchar("card_title", 50)

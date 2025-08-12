@@ -21,6 +21,7 @@ ktor-server-content-negotiation = { module = "io.ktor:ktor-server-content-negoti
 #   Cериализации/десериализации данных JSON
 ktor-serialization-kotlinx-json = { module = "io.ktor:ktor-serialization-kotlinx-json", version.ref = "ktor" }
 #   Аутентификация и авторизация на сервере Ktor
+ktor-server-auth = { module = "io.ktor:ktor-server-auth", version.ref = "ktor" }
 ktor-server-auth-jwt = { module = "io.ktor:ktor-server-auth-jwt", version.ref = "ktor" }
 #   Предоставляет основные компоненты и абстракции, необходимые для работы с базами данных с соблюдением типобезопасности
 exposed-core = { module = "org.jetbrains.exposed:exposed-core", version.ref = "exposed_version" }
@@ -38,5 +39,6 @@ hikariCP = { module = "com.zaxxer:HikariCP", version.ref = "hikari_version" }
 [plugins]
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 ktor = { id = "io.ktor.plugin", version.ref = "ktor" }
+serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref="kotlin" }
 
 
