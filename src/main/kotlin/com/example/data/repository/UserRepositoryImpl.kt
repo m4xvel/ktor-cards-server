@@ -8,11 +8,13 @@ import com.example.com.example.domain.repository.UserRepository
 import com.example.plugins.DatabaseFactory.dbQuery
 import org.jetbrains.exposed.sql.ResultRow
 import org.jetbrains.exposed.sql.insert
+import org.jetbrains.exposed.sql.selectAll
 
 class UserRepositoryImpl: UserRepository {
-    override suspend fun getUserByLogin(user: String): UserModel? {
+    override suspend fun getUserByLogin(login: String): UserModel? {
        return dbQuery {
-            UserTable.select(UserTable.login)
+            UserTable.selectAll()
+                .where { UserTable.login eq login }
                 .map { roleToUser(row = it) }
                 .singleOrNull()
         }

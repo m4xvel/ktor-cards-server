@@ -1,27 +1,13 @@
 package com.example.com.example.plugins
 
-import io.ktor.server.application.Application
-import io.ktor.server.request.receive
-import io.ktor.server.response.respond
-import io.ktor.server.routing.get
-import io.ktor.server.routing.post
+import com.example.com.example.domain.usecase.CardUseCase
+import com.example.com.example.domain.usecase.UserUseCase
+import com.example.com.example.routes.userRoute
+import io.ktor.server.application.*
 import io.ktor.server.routing.routing
-import kotlinx.serialization.Serializable
 
-@Serializable
-data class Test(
-    val text: String
-)
-
-fun Application.configureRouting() {
+fun Application.configureRouting(userUseCase: UserUseCase, cardUseCase: CardUseCase) {
     routing {
-        get("/") {
-            call.respond(Test(text = "hello world!"))
-        }
+        userRoute(userUseCase = userUseCase)
     }
 }
-
-data class AuthRequest(
-    val username: String,
-    val password: String
-)

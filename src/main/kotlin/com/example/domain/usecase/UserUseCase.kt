@@ -12,7 +12,7 @@ class UserUseCase(
 
     suspend fun createUser(userModel: UserModel) = userRepository.insertUser(userModel = userModel)
 
-    suspend fun findUserByLogin(user: String) = userRepository.getUserByLogin(user = user)
+    suspend fun findUserByLogin(login: String) = userRepository.getUserByLogin(login = login)
 
     fun generateToken(userModel: UserModel): String = jwtService.generateToken(user = userModel)
 

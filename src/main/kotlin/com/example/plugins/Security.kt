@@ -8,7 +8,7 @@ import io.ktor.server.auth.jwt.*
 fun Application.configureSecurity(userUseCase: UserUseCase) {
     authentication {
         jwt("jwt") {
-            verifier(userUseCase.getJWTVerified())
+            verifier(userUseCase.   getJWTVerified())
             realm = "Cards server"
             validate {
                 val payload = it.payload

@@ -7,6 +7,6 @@ data class UserModel(
     val password: String,
     val firstName: String,
     val lastName: String,
-    val role: RoleModel,
+    val role: RoleModel = RoleModel.CLIENT,
     val isActive: Boolean = false
 )

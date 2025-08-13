@@ -4,14 +4,8 @@ import com.example.com.example.data.model.CardModel
 import com.example.com.example.data.model.tables.CardTable
 import com.example.com.example.domain.repository.CardRepository
 import com.example.plugins.DatabaseFactory.dbQuery
-import org.jetbrains.exposed.sql.ResultRow
+import org.jetbrains.exposed.sql.*
 import org.jetbrains.exposed.sql.SqlExpressionBuilder.eq
-import org.jetbrains.exposed.sql.and
-import org.jetbrains.exposed.sql.deleteAll
-import org.jetbrains.exposed.sql.deleteWhere
-import org.jetbrains.exposed.sql.insert
-import org.jetbrains.exposed.sql.selectAll
-import org.jetbrains.exposed.sql.update
 
 class CardRepositoryImpl: CardRepository {
 
