@@ -3,6 +3,7 @@ package com.example.com.example
 import com.example.com.example.authentification.JwtService
 import com.example.com.example.data.repository.CardRepositoryImpl
 import com.example.com.example.data.repository.UserRepositoryImpl
+import com.example.com.example.domain.usecase.CardUseCase
 import com.example.com.example.domain.usecase.UserUseCase
 import com.example.com.example.plugins.configureMonitoring
 import com.example.com.example.plugins.configureRouting
