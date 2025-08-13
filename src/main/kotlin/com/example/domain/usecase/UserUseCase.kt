@@ -1,5 +1,6 @@
 package com.example.com.example.domain.usecase
 
+import com.auth0.jwt.JWTVerifier
 import com.example.com.example.authentification.JwtService
 import com.example.com.example.data.model.UserModel
 import com.example.com.example.domain.repository.UserRepository
@@ -14,5 +15,7 @@ class UserUseCase(
     suspend fun findUserByLogin(user: String) = userRepository.getUserByLogin(user = user)
 
     fun generateToken(userModel: UserModel): String = jwtService.generateToken(user = userModel)
+
+    fun getJWTVerified(): JWTVerifier = jwtService.getVerified()
 
 }

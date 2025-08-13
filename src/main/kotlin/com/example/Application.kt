@@ -1,6 +1,11 @@
 package com.example.com.example
 
+import com.example.com.example.authentification.JwtService
+import com.example.com.example.data.repository.CardRepositoryImpl
+import com.example.com.example.data.repository.UserRepositoryImpl
+import com.example.com.example.domain.usecase.UserUseCase
 import com.example.com.example.plugins.configureMonitoring
+import com.example.com.example.plugins.configureRouting
 import com.example.com.example.plugins.configureSecurity
 import com.example.com.example.plugins.configureSerialization
 import com.example.plugins.DatabaseFactory.initializationDatabase
@@ -14,8 +19,16 @@ fun main() {
 }
 
 fun Application.module() {
+
+    val jwtService = JwtService()
+    val userRepository = UserRepositoryImpl()
+    val cardRepository = CardRepositoryImpl()
+    val userUseCase = UserUseCase(userRepository, jwtService)
+    val cardUseCase = CardUseCase(cardRepository)
+
     initializationDatabase()
     configureMonitoring()
     configureSerialization()
-    configureSecurity()
+    configureSecurity(userUseCase)
+    configureRouting()
 }

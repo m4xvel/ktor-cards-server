@@ -14,7 +14,11 @@ data class Test(
 )
 
 fun Application.configureRouting() {
-
+    routing {
+        get("/") {
+            call.respond(Test(text = "hello world!"))
+        }
+    }
 }
 
 data class AuthRequest(

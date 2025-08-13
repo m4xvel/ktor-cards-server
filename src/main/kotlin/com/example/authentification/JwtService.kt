@@ -15,13 +15,13 @@ class JwtService {
 
     val jwtVerifier: JWTVerifier = JWT
         .require(algorithm)
-        .withIssuer(secret)
+        .withIssuer(issuer)
         .build()
 
     fun generateToken(user: UserModel): String {
         return JWT.create()
             .withIssuer(issuer)
-            .withClaim("username", user.login)
+            .withClaim("login", user.login)
             .withExpiresAt(LocalDateTime.now().plusDays(1).toInstant(ZoneOffset.UTC))
             .sign(algorithm)
     }
