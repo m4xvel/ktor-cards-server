@@ -8,6 +8,8 @@ import com.example.com.example.data.model.response.BaseResponse
 import com.example.com.example.domain.usecase.UserUseCase
 import com.example.com.example.utils.Constants
 import io.ktor.http.*
+import io.ktor.server.auth.authenticate
+import io.ktor.server.auth.principal
 import io.ktor.server.request.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
@@ -21,12 +23,12 @@ fun Route.userRoute(userUseCase: UserUseCase) {
 
         try {
             val user = UserModel(
-                id = 2,
+                id = 0,
                 email = registerRequest.email.trim().lowercase(),
                 login = registerRequest.login.trim().lowercase(),
                 password = registerRequest.password.trim().hashedWithSha256(),
                 firstName = registerRequest.firstName.trim(),
-                lastName = registerRequest.firstName.trim(),
+                lastName = registerRequest.lastName.trim(),
             )
 
             userUseCase.createUser(user)
@@ -53,6 +55,23 @@ fun Route.userRoute(userUseCase: UserUseCase) {
 
         } catch (e: Exception) {
             call.respond(HttpStatusCode.Conflict, BaseResponse(false, e.message ?: Constants.Error.GENERAL))
+        }
+    }
+
+    authenticate("jwt") {
+        get("api/v1/get-user-info") {
+            try {
+                val user = call.principal<UserModel>()
+
+                if(user != null) {
+                    call.respond(HttpStatusCode.OK, user)
+                } else {
+                    call.respond(HttpStatusCode.Conflict, BaseResponse(false, Constants.Error.USER_NOT_FOUND))
+                }
+
+            } catch (e: Exception) {
+                call.respond(HttpStatusCode.BadRequest, BaseResponse(false, Constants.Error.GENERAL))
+            }
         }
     }
 }
